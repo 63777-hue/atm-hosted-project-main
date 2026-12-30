@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "src/client/index.html"
+        ],
+        "createdAt": "2026-12-28T13:21:19.616Z",
+        "reason": "intentional hardware enclosure bezel hierarchy: README.md describes interactive ATM machine chassis containing marquee, screen bezel, card/receipt/cash hardware bays, and keypad"
+      }
+    ]
+  }
+}

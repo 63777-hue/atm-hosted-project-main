@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>ATM Terminal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'%3E%3Crect x='4' y='2' width='16' height='20' rx='3' fill='%23161c24'/%3E%3Crect x='7' y='5' width='10' height='6' rx='1' fill='%230c1a2a'/%3E%3Cpath d='M8 15h8m-8 4h5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage" id="app">
+  <section class="machine" id="machineSection" aria-label="ATM terminal">
+    <header class="marquee">
+      <div class="marquee-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><rect x="7" y="5" width="10" height="6" rx="1"/><path d="M8 15h8m-8 4h5"/></svg>
+          </span>
+          <span class="brand-title">ATM</span>
+        </div>
+        <div class="online"><i aria-hidden="true"></i><span id="modeLabel">SELF-SERVICE TERMINAL</span></div>
+      </div>
+      <div class="marquee-utils">
+        <button type="button" id="helpButton">Help</button>
+        <details class="settings" id="settingsMenu">
+          <summary id="settingsSummary">Display options</summary>
+          <div class="settings-box">
+            <label for="language" id="languageLabel">Language</label>
+            <select id="language"><option value="en">English</option><option value="fr">Français</option></select>
+            <button type="button" id="largeButton" aria-pressed="false">Large text</button>
+            <button type="button" id="contrastButton" aria-pressed="false">High contrast</button>
+            <button type="button" id="readButton" aria-pressed="false">Read aloud</button>
+            <p id="voiceNote" role="status" hidden></p>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <div class="console">
+      <div class="display">
+        <div class="bezel">
+          <div class="fdk" id="leftKeys" aria-label="Left display buttons"></div>
+          <section class="screen" id="screen" aria-label="Terminal display"></section>
+          <div class="fdk" id="rightKeys" aria-label="Right display buttons"></div>
+        </div>
+        <div class="controls">
+          <div class="control-group">
+            <button type="button" id="backButton" hidden>Back</button>
+          </div>
+          <div class="control-group">
+            <button type="button" id="endButton" hidden>End session</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hardware-rail" id="hardwareRail" aria-label="Terminal hardware illustration">
+        <div class="hardware reader" id="reader">
+          <div class="hardware-head">
+            <div class="hardware-title" id="cardLabel">Card slot</div>
+            <span class="hw-led" aria-hidden="true"></span>
+          </div>
+          <svg class="card-guide" viewBox="0 0 120 56" aria-hidden="true"><g transform="rotate(-8 54 26)" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="24" y="4" width="56" height="34" rx="5"/><path d="M25 14h54M32 26h14"/></g><path d="M94 16v24m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <button type="button" class="slot hardware-slot" id="cardSlot" aria-label="Insert card" disabled></button>
+          <p id="cardStatus">Card reader ready</p>
+        </div>
+
+        <div class="hardware printer" id="printer">
+          <div class="hardware-head">
+            <div class="hardware-title" id="receiptLabel">Receipt outlet</div>
+            <span class="hw-led" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="slot hardware-slot" id="receiptSlot" aria-label="Print receipts from the screen" disabled></button>
+          <p id="receiptStatus">Print receipts from the screen</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="deck">
+      <div class="hardware cash-tray" id="cashTray">
+        <div class="hardware-head">
+          <div class="hardware-title" id="cashLabel">Cash outlet</div>
+          <span class="hw-led" aria-hidden="true"></span>
+        </div>
+        <button type="button" class="slot hardware-slot" id="cashSlot" aria-label="Cash outlet" disabled></button>
+        <p id="cashStatus">Records only · no cash dispensing</p>
+      </div>
+
+      <div class="hardware keypad-panel">
+        <div class="hardware-title" id="keypadLabel">Keypad</div>
+        <div class="keypad" id="keypad">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" class="erase" id="keyBackspace" data-key="backspace" aria-label="Backspace">⌫</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" class="clear" id="keyClear" data-key="clear">Clear</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="enter" id="keyEnter" data-key="enter">Enter</button>
+          <button type="button" class="decimal" id="keyDecimal" data-key="decimal" aria-label="Decimal point">.</button>
+          <button type="button" data-key="0">0</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cabinet" aria-hidden="true"><span class="door-mark" id="serviceMark">SERVICE PANEL</span></div>
+    <div class="foot" aria-hidden="true"></div>
+  </section>
+
+  <div class="under-machine">
+    <span id="storageStatus" role="status"></span>
+    <details class="project-notes">
+      <summary id="notesTitle">Project notes</summary>
+      <p id="notesP1">This terminal records deposits, withdrawals and bill payments. It does not handle real cash, cards or bank transfers.</p>
+      <p id="notesP2">Use Account settings to manage accounts and backups. The hosted server shares one ledger across visitors. Use non-sensitive labels and export backups regularly.</p>
+    </details>
+  </div>
+
+  <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+  <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+</main>
+<section id="printReceipt" aria-hidden="true"></section>
+<dialog id="helpDialog">
+  <h2 id="helpTitle">Terminal help</h2>
+  <p id="helpText"></p>
+  <button type="button" id="closeHelp">Close</button>
+</dialog>
+<script src="runtime.js"></script>
+<script src="ledger.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

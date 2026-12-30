@@ -1,0 +1,14 @@
+{
+  "name": "atm-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ATM-style terminal with optional server-backed ledger persistence",
+  "scripts": {
+    "build": "node scripts/build.cjs --server",
+    "build:static": "node scripts/build.cjs",
+    "test": "node --test tests/unit/ledger.test.cjs tests/unit/auth.test.cjs tests/unit/redis.test.cjs tests/integration/api.test.cjs tests/integration/server.test.cjs tests/ui/app.test.cjs tests/integration/build.test.cjs",
+    "start": "node src/server/server.cjs",
+    "dev": "node --env-file-if-exists=.env src/server/server.cjs"
+  },
+  "engines": { "node": ">=22" }
+}
